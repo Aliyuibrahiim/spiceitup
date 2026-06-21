@@ -86,9 +86,9 @@ class ProductManager extends Component
 
         if ($this->image) {
             if ($this->existingImage) {
-                Storage::disk('public')->delete($this->existingImage);
+                Storage::delete($this->existingImage);
             }
-            $imagePath = $this->image->store('products', 'public');
+            $imagePath = $this->image->store('products');
         }
 
         Product::updateOrCreate(
@@ -121,7 +121,7 @@ class ProductManager extends Component
     {
         $product = Product::findOrFail($id);
         if ($product->image_path) {
-            Storage::disk('public')->delete($product->image_path);
+            Storage::delete($product->image_path);
         }
         $product->delete();
         session()->flash('message', 'Product deleted successfully.');

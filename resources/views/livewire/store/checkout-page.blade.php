@@ -185,8 +185,8 @@
                     let amount = event.amount;
                     
                     let handler = PaystackPop.setup({
-                        // Fake Test Key for demonstration
-                        key: 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 
+                        // Use the public key from the .env file
+                        key: '{{ env('PAYSTACK_PUBLIC_KEY') }}',
                         email: email,
                         amount: amount,
                         currency: 'NGN',
